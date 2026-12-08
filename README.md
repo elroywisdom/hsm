@@ -1,36 +1,55 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# HSM International website
 
-## Getting Started
+Marketing site and product catalogue for HSM International Limited, Abuja.
+Built by EW Studio with Next.js 16, Tailwind CSS 4 and Sanity CMS.
 
-First, run the development server:
+## Run locally
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env.local   # optional: works without any keys
+npm run dev                  # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Without a Sanity project ID the site uses the starter content in
+`src/content/seed.ts` (taken from HSM's signed brief).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Pages
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Route | What it is |
+| --- | --- |
+| `/` | Image slider, product range, biscuit spotlight, story, lab, distributor call-to-action |
+| `/products` | Catalogue with category filter chips (biscuits, bread, confectionery) |
+| `/products/[slug]` | Product page: photos, pack sizes, ingredients, NAFDAC number, bulk-order links |
+| `/about` | Story, values, quality lab, NAFDAC table (`/about#quality`) |
+| `/distributors` | Distributor application and wholesale order forms |
+| `/contact` | Head office and factory details, map, contact form, real product photos |
 
-## Learn More
+SEO: per-page titles and descriptions, Organization and Product JSON-LD,
+`sitemap.xml`, `robots.txt`, AVIF/WebP images, static prerendering.
 
-To learn more about Next.js, take a look at the following resources:
+## Sanity CMS (`/studio`)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. `cd studio && npm install`
+2. `npx sanity init --env` (or create a project at sanity.io/manage) and put
+   the project ID in `studio/sanity.cli.ts` / `SANITY_STUDIO_PROJECT_ID` and in
+   the site's `NEXT_PUBLIC_SANITY_PROJECT_ID`.
+3. `npm run seed` loads all products, categories, slides and settings.
+4. `npm run deploy` publishes the Studio to `https://hsm-international.sanity.studio`.
+5. In sanity.io/manage → API:
+   - add the site's domain under CORS origins,
+   - create an Editor token → `SANITY_WRITE_TOKEN` (stores form enquiries),
+   - add a webhook to `https://<site>/api/revalidate?secret=<SANITY_REVALIDATE_SECRET>`
+     so edits go live within seconds.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Enquiry forms
 
-## Deploy on Vercel
+Each submission is emailed through Resend (`RESEND_API_KEY`,
+`ENQUIRY_TO_EMAIL`) and saved in the Studio under **Enquiries** when
+`SANITY_WRITE_TOKEN` is set. In production, if neither is configured, the form
+shows the phone number and email instead of silently losing the lead.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Deploy
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Import the repository in Vercel, add the variables from `.env.example`, and
+point the domain at it.
