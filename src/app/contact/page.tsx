@@ -21,11 +21,11 @@ export default async function ContactPage() {
 
   return (
     <>
-      <PageHero eyebrow="Contact us" title="We would love to hear from you" text="Questions about our products, a delivery or a partnership? Call, email or send us a message." />
+      <PageHero tone="sun" accent={['hear']} eyebrow="Contact us" title="We would love to hear from you" text="Questions about our products, a delivery or a partnership? Call, email or send us a message." />
       <section className="container-x grid gap-12 py-16 lg:grid-cols-[1fr_1.1fr]">
         <div className="space-y-6">
           {[s.office, s.factory].map((loc) => (
-            <div key={loc.label} className="rounded-3xl bg-white p-7 shadow-sm ring-1 ring-leaf-900/5">
+            <div key={loc.label} className="rounded-[28px] bg-paper p-7 ring-1 ring-leaf-900/8 transition duration-500 hover:-translate-y-1 hover:shadow-[0_24px_50px_-30px_rgba(11,61,31,.5)]">
               <p className="eyebrow">{loc.label}</p>
               <address className="mt-3 not-italic text-lg font-semibold leading-snug text-leaf-900">{loc.address}</address>
               <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm">
@@ -36,7 +36,7 @@ export default async function ContactPage() {
               </div>
             </div>
           ))}
-          <div className="overflow-hidden rounded-3xl ring-1 ring-leaf-900/10">
+          <div className="overflow-hidden rounded-[28px] ring-1 ring-leaf-900/10">
             <iframe
               title="Map showing HSM International head office, Jabi Airport Road, Abuja"
               src={`https://maps.google.com/maps?q=${mapQuery}&z=14&output=embed`}
@@ -49,19 +49,19 @@ export default async function ContactPage() {
             Want to stock HSM? Use our <Link href="/distributors" className="font-bold text-leaf-700 underline">distributor and wholesale form</Link> for a faster reply from sales.
           </p>
         </div>
-        <div className="h-fit rounded-[2rem] bg-white p-6 shadow-[0_24px_60px_-30px_rgba(11,61,31,.4)] ring-1 ring-leaf-900/5 sm:p-10">
+        <div className="h-fit rounded-[28px] bg-paper p-6 shadow-[0_24px_60px_-30px_rgba(11,61,31,.4)] ring-1 ring-leaf-900/8 sm:p-10">
           <h2 className="text-3xl font-semibold">Send us a message</h2>
           <p className="mb-8 mt-2 text-ink/70">Fields marked * are required.</p>
           <EnquiryForm mode="contact" products={[]} />
         </div>
       </section>
       {photos.length > 0 && (
-        <section className="bg-leaf-900 py-16">
-          <div className="container-x">
+        <section className="container-x">
+          <div className="tray bg-leaf-900 px-6 py-14 sm:px-12">
             <p className="font-script text-4xl text-sun-300">{s.slogan}</p>
             <div className="mt-8 grid gap-5 sm:grid-cols-3">
               {photos.map((p) => (
-                <div key={p.src} className="relative aspect-[4/3] overflow-hidden rounded-2xl">
+                <div key={p.src} className="relative aspect-[4/3] overflow-hidden rounded-[22px]">
                   <Image src={p.src} alt={p.alt} fill sizes="(min-width:640px) 33vw, 100vw" className="object-cover" />
                 </div>
               ))}

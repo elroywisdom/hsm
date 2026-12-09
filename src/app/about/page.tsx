@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import { PageHero } from '@/components/PageHero'
 import { CtaBand } from '@/components/CtaBand'
+import { Reveal } from '@/components/motion'
 import { brandImages, getProducts, getSettings } from '@/lib/content'
 
 export const metadata: Metadata = {
@@ -22,9 +23,9 @@ export default async function AboutPage() {
   const bread = products.find((p) => p.slug === 'milk-and-sweet-bread')?.images[0]
   return (
     <>
-      <PageHero eyebrow="About HSM" title={`Baking in Abuja since ${s.founded}`} text={`${s.companyName} makes biscuits, bread and confectionery for homes, shops and businesses across Nigeria.`} />
+      <PageHero tone="leaf" accent={['Abuja']} eyebrow="About HSM" title={`Baking in Abuja since ${s.founded}`} text={`${s.companyName} makes biscuits, bread and confectionery for homes, shops and businesses across Nigeria.`} />
 
-      <section className="container-x grid items-center gap-14 py-20 lg:grid-cols-2">
+      <section className="container-x grid items-center gap-14 py-20 sm:py-28 lg:grid-cols-2">
         <div>
           <p className="eyebrow">Our story</p>
           <h2 className="mt-3 text-4xl font-semibold">Over three decades of great taste</h2>
@@ -34,42 +35,42 @@ export default async function AboutPage() {
             </p>
             <p>{s.mission}</p>
           </div>
-          <p className="mt-8 font-script text-5xl text-malt-dark">{s.slogan}</p>
+          <p className="mt-8 font-script text-6xl text-malt-dark">{s.slogan}</p>
         </div>
         {bread && (
-          <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] shadow-2xl">
+          <Reveal variant="clip" className="tray relative aspect-[4/5]">
             <Image src={bread.src} alt={bread.alt} fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover" />
-          </div>
+          </Reveal>
         )}
       </section>
 
-      <section className="bg-sun-100/70 py-20">
-        <div className="container-x">
+      <section className="container-x">
+        <div className="tray bg-paper px-6 py-16 sm:px-12 sm:py-20">
           <p className="eyebrow">What we stand for</p>
           <h2 className="mt-3 text-4xl font-semibold">Our values</h2>
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {values.map(([t, d], i) => (
-              <div key={t} className="rounded-3xl bg-white p-7 shadow-sm">
-                <span className="font-display text-5xl font-semibold text-sun-500">0{i + 1}</span>
+              <Reveal key={t} delay={i * 100} className="rounded-[24px] p-7" style={{ background: ['#ffe27a', '#cfe8c6', '#f4b25e', '#f7b49b'][i] }}>
+                <span className="font-display text-5xl font-semibold text-leaf-900/30">0{i + 1}</span>
                 <h3 className="mt-4 text-xl font-semibold">{t}</h3>
-                <p className="mt-2 text-ink/70">{d}</p>
-              </div>
+                <p className="mt-2 text-ink/80">{d}</p>
+              </Reveal>
             ))}
           </div>
         </div>
       </section>
 
-      <section id="quality" className="container-x grid scroll-mt-32 items-center gap-14 py-20 lg:grid-cols-2">
-        <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] shadow-2xl">
+      <section id="quality" className="container-x grid scroll-mt-32 items-center gap-14 py-20 sm:py-28 lg:grid-cols-2">
+        <Reveal variant="clip" className="tray relative aspect-[4/3]">
           <Image src={brandImages.lab.src} alt={brandImages.lab.alt} fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover" />
-        </div>
+        </Reveal>
         <div>
           <p className="eyebrow">Quality &amp; laboratory</p>
           <h2 className="mt-3 text-4xl font-semibold">A state-of-the-art laboratory</h2>
           <p className="mt-6 text-lg leading-relaxed text-ink/75">
             To ensure quality, we run our own laboratory at the factory. Raw materials, dough and finished products are checked against our standards so that every pack carries the same great taste.
           </p>
-          <div className="mt-8 overflow-hidden rounded-2xl ring-1 ring-leaf-900/10">
+          <div className="mt-8 overflow-hidden rounded-[22px] ring-1 ring-leaf-900/10">
             <table className="w-full text-left text-sm">
               <caption className="bg-leaf-700 px-4 py-3 text-left font-bold text-white">NAFDAC registration numbers</caption>
               <tbody>

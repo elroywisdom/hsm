@@ -1,26 +1,35 @@
+import Image from 'next/image'
 import Link from 'next/link'
+import type { Img } from '@/lib/types'
+import { Reveal, SplitText } from './motion'
 
-export function CtaBand() {
+export function CtaBand({ image }: { image?: Img }) {
   return (
-    <section className="container-x py-20">
-      <div className="relative overflow-hidden rounded-[2rem] bg-sun-400 px-8 py-14 sm:px-14">
-        <div aria-hidden className="absolute -right-16 -top-16 size-72 rounded-full bg-sun-300" />
-        <div aria-hidden className="absolute -bottom-24 right-32 size-56 rounded-full bg-sun-500/40" />
-        <div className="relative grid items-center gap-8 lg:grid-cols-[1.4fr_1fr]">
-          <div>
-            <p className="eyebrow text-leaf-800">Distributors &amp; wholesale</p>
-            <h2 className="mt-3 text-3xl font-semibold sm:text-5xl">Put HSM on your shelves</h2>
-            <p className="mt-4 max-w-xl text-lg text-leaf-900/80">
-              Whether you run a supermarket, a kiosk, a hotel or a distribution business, we will set you up with fresh stock and trade pricing.
+    <section className="container-x py-3">
+      <div className="tray grid bg-sun-400 lg:grid-cols-[1.25fr_1fr]">
+        <div aria-hidden className="adire absolute inset-0 opacity-70" />
+        <div className="relative px-7 py-14 sm:px-14 sm:py-20">
+          <Reveal as="p" className="eyebrow !text-leaf-900">Distributors &amp; wholesale</Reveal>
+          <SplitText as="h2" className="mt-4 text-[clamp(44px,6vw,84px)] font-semibold leading-[0.95]" text="Put HSM on your shelves" accent={['shelves']} />
+          <Reveal delay={250}>
+            <p className="mt-6 max-w-lg text-lg text-leaf-950/80">
+              Supermarket, kiosk, hotel or distribution business: we will set you up with fresh stock, trade pricing and delivery across Abuja.
             </p>
-          </div>
-          <div className="flex flex-wrap gap-3 lg:justify-end">
-            <Link href="/distributors" className="btn-green">Become a distributor</Link>
-            <Link href="/distributors?type=wholesale" className="btn border-2 border-leaf-900 text-leaf-900 hover:bg-leaf-900 hover:text-white">
-              Place a wholesale order
-            </Link>
-          </div>
+            <div className="mt-9 flex flex-wrap gap-3">
+              <Link href="/distributors" className="btn-green">Become a distributor →</Link>
+              <Link href="/distributors?type=wholesale" className="btn border-[1.5px] border-leaf-950 text-leaf-950 hover:bg-leaf-950 hover:text-sun-300">
+                Place a wholesale order
+              </Link>
+            </div>
+          </Reveal>
         </div>
+        {image && (
+          <div className="relative hidden min-h-[360px] p-3 lg:block">
+            <Reveal variant="clip" className="relative h-full overflow-hidden rounded-[26px]">
+              <Image src={image.src} alt={image.alt} fill sizes="40vw" className="object-cover" />
+            </Reveal>
+          </div>
+        )}
       </div>
     </section>
   )

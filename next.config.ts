@@ -5,6 +5,8 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   images: {
     formats: ['image/avif', 'image/webp'],
+    // STATIC_PREVIEW=1 builds plain image URLs for the shareable preview snapshot.
+    unoptimized: process.env.STATIC_PREVIEW === '1',
     remotePatterns: [{ protocol: 'https', hostname: 'cdn.sanity.io' }],
   },
   async headers() {

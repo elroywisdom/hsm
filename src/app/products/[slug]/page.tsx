@@ -6,6 +6,8 @@ import { ProductCard } from '@/components/ProductCard'
 import { CtaBand } from '@/components/CtaBand'
 import { getCategories, getProduct, getProducts } from '@/lib/content'
 import { siteUrl } from '@/lib/site'
+import type { CSSProperties } from 'react'
+import { Reveal, SplitText, WheatMark } from '@/components/motion'
 
 export async function generateStaticParams() {
   const products = await getProducts()
@@ -32,6 +34,7 @@ export default async function ProductPage(props: PageProps<'/products/[slug]'>) 
   const related = products.filter((p) => p.slug !== product.slug && p.category === product.category).slice(0, 3)
   const more = related.length ? related : products.filter((p) => p.slug !== product.slug).slice(0, 3)
   const [hero, ...gallery] = product.images
+  const tone = product.tone ?? { bg: '#ffe27a', ink: '#0b3d1f' }
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -48,7 +51,7 @@ export default async function ProductPage(props: PageProps<'/products/[slug]'>) 
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <div className="container-x pt-8">
+      <div className="container-x pt-6">
         <nav aria-label="Breadcrumb" className="text-sm text-ink/75">
           <ol className="flex flex-wrap gap-2">
             <li><Link href="/" className="hover:text-leaf-700">Home</Link> /</li>
@@ -58,41 +61,49 @@ export default async function ProductPage(props: PageProps<'/products/[slug]'>) 
           </ol>
         </nav>
       </div>
-      <section className="container-x grid gap-12 py-10 lg:grid-cols-2 lg:py-14">
-        <div className="space-y-4">
+      <section className="container-x mt-4">
+        <div style={{ '--bg': tone.bg, '--ink': tone.ink } as CSSProperties} className="tray grid gap-8 bg-(--bg) p-3 text-(--ink) sm:p-4 lg:grid-cols-[1.05fr_1fr]">
+        <div aria-hidden className="adire absolute inset-0 opacity-50" />
+        <div className="relative space-y-3">
           {hero && (
-            <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] bg-sun-100 shadow-xl">
+            <Reveal variant="clip" className="relative aspect-[4/3] overflow-hidden rounded-[24px] bg-white/30">
               <Image src={hero.src} alt={hero.alt} fill priority sizes="(min-width:1024px) 50vw, 100vw" className="object-cover" />
-            </div>
+            </Reveal>
           )}
           {gallery.length > 0 && (
-            <div className="grid grid-cols-3 gap-4">
+            <div className="grid grid-cols-3 gap-3">
               {gallery.map((g) => (
-                <div key={g.src} className="relative aspect-square overflow-hidden rounded-2xl bg-sun-100">
+                <div key={g.src} className="relative aspect-square overflow-hidden rounded-[20px] bg-white/30">
                   <Image src={g.src} alt={g.alt} fill sizes="200px" className="object-cover" />
                 </div>
               ))}
             </div>
           )}
         </div>
-        <div>
-          {category && <p className="eyebrow">{category.title}</p>}
-          <h1 className="mt-3 text-4xl font-semibold leading-tight sm:text-5xl">{product.name}</h1>
-          <p className="mt-2 font-script text-3xl text-malt-dark">{product.tagline}</p>
-          <p className="mt-6 text-lg leading-relaxed text-ink/75">{product.description}</p>
+        <div className="relative flex flex-col justify-center px-4 pb-6 pt-2 sm:px-8 lg:py-10">
+          {category && (
+            <Reveal as="p" className="eyebrow !text-(--ink)">
+              <WheatMark className="size-4" /> {category.title}
+            </Reveal>
+          )}
+          <SplitText as="h1" className="mt-3 text-[clamp(40px,5.4vw,76px)] font-semibold leading-[0.95] !text-(--ink)" text={product.name} />
+          <Reveal delay={250}>
+            <p className="mt-3 font-script text-4xl opacity-90">{product.tagline}</p>
+            <p className="mt-5 max-w-xl text-lg leading-relaxed opacity-85">{product.description}</p>
+          </Reveal>
 
-          <div className="mt-8 space-y-6 rounded-3xl bg-white p-6 shadow-sm ring-1 ring-leaf-900/5 sm:p-8">
+          <Reveal delay={350} className="mt-8 space-y-6 rounded-[24px] bg-paper p-6 text-ink sm:p-7">
             <div>
-              <h2 className="font-sans text-sm font-bold uppercase tracking-widest text-leaf-700">{product.varieties ? 'Range' : 'Pack sizes'}</h2>
+              <h2 className="font-sans text-sm font-bold text-leaf-700">{product.varieties ? 'The range' : 'Pack sizes'}</h2>
               <ul className="mt-3 flex flex-wrap gap-2">
                 {(product.varieties ?? product.packSizes).map((s) => (
-                  <li key={s} className="rounded-full bg-sun-100 px-4 py-2 font-display text-lg font-semibold text-leaf-900">{s}</li>
+                  <li key={s} className="rounded-full px-4 py-2 font-display text-lg font-semibold" style={{ background: tone.bg, color: tone.ink }}>{s}</li>
                 ))}
               </ul>
             </div>
             {product.ingredients.length > 0 && (
               <div>
-                <h2 className="font-sans text-sm font-bold uppercase tracking-widest text-leaf-700">Ingredients</h2>
+                <h2 className="font-sans text-sm font-bold text-leaf-700">Ingredients</h2>
                 <p className="mt-2 leading-relaxed text-ink/80">{product.ingredients.join(', ')}.</p>
               </div>
             )}
@@ -106,20 +117,23 @@ export default async function ProductPage(props: PageProps<'/products/[slug]'>) 
                 </p>
               </div>
             )}
-          </div>
+          </Reveal>
 
-          <div className="mt-8 flex flex-wrap gap-3">
+          <Reveal delay={450} className="mt-7 flex flex-wrap gap-3">
             <Link href={`/distributors?type=wholesale&product=${product.slug}`} className="btn-primary">Order in bulk</Link>
             <Link href="/distributors" className="btn-green">Become a distributor</Link>
-          </div>
+          </Reveal>
+        </div>
         </div>
       </section>
 
-      <section className="container-x pb-10">
-        <h2 className="text-3xl font-semibold">You may also like</h2>
-        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {more.map((p) => (
-            <ProductCard key={p.slug} product={p} categoryTitle={categories.find((c) => c.slug === p.category)?.title} />
+      <section className="container-x pb-6 pt-20">
+        <SplitText as="h2" className="text-[clamp(36px,4vw,56px)] font-semibold" text="You may also like" accent={['like']} />
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {more.map((p, i) => (
+            <Reveal key={p.slug} delay={i * 110} className="h-full">
+              <ProductCard product={p} categoryTitle={categories.find((c) => c.slug === p.category)?.title} />
+            </Reveal>
           ))}
         </div>
       </section>

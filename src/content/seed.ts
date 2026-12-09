@@ -58,6 +58,7 @@ const img = (src: string, alt: string, width = 1600, height = 1200, illustrative
 export const products: Product[] = [
   {
     slug: 'malted-milk-biscuits',
+    tone: { bg: '#f4b25e', ink: '#4a2817' },
     name: 'HSM Malted Milk Biscuits',
     category: 'biscuits',
     tagline: 'Baked with barley malt extract',
@@ -74,6 +75,7 @@ export const products: Product[] = [
   },
   {
     slug: 'milk-and-sweet-bread',
+    tone: { bg: '#ffe27a', ink: '#0b3d1f' },
     name: 'HSM Milk & Sweet Bread',
     category: 'bread',
     tagline: 'Soft, milky and family-sized',
@@ -98,6 +100,7 @@ export const products: Product[] = [
   },
   {
     slug: 'multi-cereal-bread',
+    tone: { bg: '#cfe8c6', ink: '#0b3d1f' },
     name: 'HSM Multi Cereal Bread',
     category: 'bread',
     tagline: 'Hearty grains in every slice',
@@ -111,6 +114,7 @@ export const products: Product[] = [
   },
   {
     slug: 'choco-chips-bread',
+    tone: { bg: '#5b3421', ink: '#fdf6e3' },
     name: 'HSM Choco Chips Bread',
     category: 'bread',
     tagline: 'A sweet treat, sliced',
@@ -124,6 +128,7 @@ export const products: Product[] = [
   },
   {
     slug: 'whole-wheat-bread',
+    tone: { bg: '#ecc98e', ink: '#4a2817' },
     name: 'HSM Whole Wheat Bread',
     category: 'bread',
     tagline: 'Wholesome, high-fibre goodness',
@@ -137,6 +142,7 @@ export const products: Product[] = [
   },
   {
     slug: 'confectionery',
+    tone: { bg: '#f7b49b', ink: '#4a2817' },
     name: 'HSM Confectionery',
     category: 'confectionery',
     tagline: 'From burger buns to baguettes',
@@ -178,5 +184,4 @@ export const posts: Post[] = []
 
 export const brandImages = {
   lab: img('/images/lab.jpg', 'Quality control technician testing samples in the HSM laboratory', 1536, 1024, true),
-  breakfast: img('/images/hero-breakfast.jpg', 'A family breakfast table with sliced bread and tea', 1536, 1024, true),
 }

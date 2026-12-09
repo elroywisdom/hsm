@@ -26,7 +26,7 @@ export function MobileMenu() {
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
         aria-controls="mobile-menu"
-        className="grid size-11 place-items-center rounded-full bg-leaf-700 text-white"
+        className="grid size-12 place-items-center rounded-full bg-leaf-800 text-white"
       >
         <span className="sr-only">{open ? 'Close menu' : 'Open menu'}</span>
         <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
@@ -34,7 +34,7 @@ export function MobileMenu() {
         </svg>
       </button>
       {open && createPortal(
-        <div id="mobile-menu" className="fixed inset-x-0 top-18 bottom-0 z-40 overflow-y-auto bg-leaf-900 px-6 py-8 sm:top-27">
+        <div id="mobile-menu" className="fixed inset-x-3 top-[92px] bottom-3 z-40 overflow-y-auto rounded-[28px] bg-leaf-900 px-6 py-8 shadow-2xl">
           <ul className="space-y-1">
             {nav.map((item) => (
               <li key={item.href}>

@@ -25,6 +25,8 @@ export type Product = {
   varieties?: string[]
   images: Img[]
   featured?: boolean
+  /** Tile colours for this product, taken from its pack. */
+  tone?: { bg: string; ink: string }
 }
 
 export type Slide = {

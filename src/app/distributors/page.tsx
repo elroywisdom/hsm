@@ -31,20 +31,22 @@ export default async function DistributorsPage() {
   return (
     <>
       <PageHero
+        tone="malt"
+        accent={['HSM']}
         eyebrow="Distributors & wholesale"
         title="Grow with HSM International"
         text="Join our distributor network or order in bulk. Fill in the form and our sales team will call you within two working days."
       />
       <section className="container-x grid gap-14 py-16 lg:grid-cols-[1fr_1.15fr]">
         <div className="space-y-10">
-          <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] shadow-xl">
+          <div className="tray relative aspect-[4/3]">
             <Image src={img.src} alt={img.alt} fill sizes="(min-width:1024px) 45vw, 100vw" className="object-cover" />
           </div>
           <div>
             <h2 className="text-3xl font-semibold">Why stock HSM</h2>
             <dl className="mt-6 grid gap-5 sm:grid-cols-2">
               {benefits.map(([t, d]) => (
-                <div key={t} className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-leaf-900/5">
+                <div key={t} className="rounded-[22px] bg-paper p-5 ring-1 ring-leaf-900/8">
                   <dt className="font-bold text-leaf-800">{t}</dt>
                   <dd className="mt-1 text-sm text-ink/70">{d}</dd>
                 </div>
@@ -66,7 +68,7 @@ export default async function DistributorsPage() {
             </ol>
           </div>
         </div>
-        <div id="form" className="h-fit rounded-[2rem] bg-white p-6 shadow-[0_24px_60px_-30px_rgba(11,61,31,.4)] ring-1 ring-leaf-900/5 sm:p-10 lg:sticky lg:top-32">
+        <div id="form" className="h-fit rounded-[28px] bg-paper p-6 shadow-[0_24px_60px_-30px_rgba(11,61,31,.4)] ring-1 ring-leaf-900/8 sm:p-10 lg:sticky lg:top-28">
           <h2 className="text-3xl font-semibold">Send an enquiry</h2>
           <p className="mb-8 mt-2 text-ink/70">Fields marked * are required.</p>
           <Suspense fallback={<EnquiryForm mode="trade" products={list} />}>

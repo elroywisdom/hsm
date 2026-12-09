@@ -29,16 +29,16 @@ export function ProductGrid({ categories, cards }: { categories: Category[]; car
               role="tab"
               aria-selected={on}
               onClick={() => set(c.slug)}
-              className={`rounded-full px-5 py-2.5 text-sm font-bold transition ${on ? 'bg-leaf-700 text-white shadow-md' : 'bg-white text-leaf-800 ring-1 ring-leaf-900/10 hover:ring-leaf-700'}`}
+              className={`rounded-full px-5 py-2.5 text-sm font-bold transition duration-300 ${on ? 'bg-leaf-800 text-white shadow-md' : 'bg-leaf-100 text-leaf-800 hover:-translate-y-0.5'}`}
             >
               {c.title} <span className={on ? 'text-sun-300' : 'text-ink/60'}>{count}</span>
             </button>
           )
         })}
       </div>
-      <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {shown.map((c) => (
-          <div key={c.slug}>{c.node}</div>
+          <div key={c.slug} data-category={c.category} className="animate-[fadeUp_.6s_var(--ease-out-expo)_both]">{c.node}</div>
         ))}
       </div>
     </>

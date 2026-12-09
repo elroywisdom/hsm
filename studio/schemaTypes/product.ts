@@ -22,6 +22,8 @@ export const product = defineType({
       type: 'array',
       of: [{ ...imageWithAlt('image', 'Photo'), type: 'image' }],
     }),
+    defineField({ name: 'tileColor', title: 'Tile colour', type: 'string', description: 'Background colour of this product\'s tile, as a hex code like #f4b25e.', validation: (r) => r.regex(/^#[0-9a-fA-F]{6}$/) }),
+    defineField({ name: 'tileTextColor', title: 'Tile text colour', type: 'string', description: 'Hex code, e.g. #0b3d1f (dark) or #fdf6e3 (light).', validation: (r) => r.regex(/^#[0-9a-fA-F]{6}$/) }),
     defineField({ name: 'featured', title: 'Show on home page', type: 'boolean', initialValue: true }),
     order,
   ],

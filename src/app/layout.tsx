@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next'
 import { Fraunces, Plus_Jakarta_Sans, Yellowtail } from 'next/font/google'
+import Script from 'next/script'
 import { Header } from '@/components/Header'
 import { Footer } from '@/components/Footer'
 import { siteUrl } from '@/lib/site'
@@ -33,7 +34,15 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
-    <html lang="en-NG" className={`${fraunces.variable} ${jakarta.variable} ${script.variable}`}>
+    <html lang="en-NG" suppressHydrationWarning className={`${fraunces.variable} ${jakarta.variable} ${script.variable}`}>
+      <head>
+        {/* Mark JS as available before paint so reveal animations start hidden; undo it if motion.js never loads. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: "document.documentElement.classList.add('js');setTimeout(function(){if(!window.__hsmMotion)document.documentElement.classList.remove('js')},3000)",
+          }}
+        />
+      </head>
       <body className="flex min-h-dvh flex-col">
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-sun-400 focus:px-4 focus:py-2 focus:font-bold">
           Skip to content
@@ -43,6 +52,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
           {children}
         </main>
         <Footer />
+        <Script src="/motion.js" strategy="afterInteractive" />
       </body>
     </html>
   )

@@ -45,6 +45,8 @@ async function run() {
       varieties: p.varieties,
       images,
       featured: p.featured ?? true,
+      tileColor: p.tone?.bg,
+      tileTextColor: p.tone?.ink,
       order: i,
     })
   }

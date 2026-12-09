@@ -26,6 +26,7 @@ function mapProduct(p: RawProduct): Product {
     packSizes: p.packSizes ?? [],
     ingredients: p.ingredients ?? [],
     images: images.length ? images : seed.products.find((s) => s.slug === p.slug)?.images ?? [],
+    tone: p.tone ?? seed.products.find((s) => s.slug === p.slug)?.tone,
   }
 }
 
@@ -57,7 +58,7 @@ export async function getProducts(): Promise<Product[]> {
   const p = await sanity.fetch<RawProduct[]>(
     `*[_type == "product"] | order(order asc){
       "slug": slug.current, name, "category": category->slug.current, tagline, description,
-      packSizes, nafdacNumber, ingredients, varieties, featured, "images": images[]${IMG}
+      packSizes, nafdacNumber, ingredients, varieties, featured, "tone": select(defined(tileColor) => {"bg": tileColor, "ink": coalesce(tileTextColor, "#0b3d1f")}), "images": images[]${IMG}
     }`,
   )
   return p.length ? p.map(mapProduct) : seed.products
