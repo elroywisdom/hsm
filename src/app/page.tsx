@@ -39,10 +39,10 @@ export default async function Home() {
   }
 
   const journey = [
-    { n: '01', title: 'Good flour, honest recipes', text: 'Wheat flour, milk, malt and simple ingredients. Every recipe is registered with NAFDAC.', img: pic('whole-wheat-bread'), bg: '#ffe27a', ink: '#0b3d1f' },
-    { n: '02', title: 'Baked fresh in Durumi', text: 'Our Abuja factory bakes every day, so bread reaches shelves soft and biscuits stay crisp.', img: slides[0]?.image, bg: '#f4b25e', ink: '#4a2817' },
-    { n: '03', title: 'Checked in our own lab', text: 'Raw materials, dough and finished packs are tested in our in-house laboratory before anything ships.', img: brandImages.lab, bg: '#cfe8c6', ink: '#0b3d1f' },
-    { n: '04', title: 'On shelves across Abuja', text: 'Our distributors take HSM to supermarkets, kiosks, schools and hotels every morning.', img: slides[2]?.image, bg: '#0f5228', ink: '#fdf6e3' },
+    { n: '01', title: 'Good flour, honest recipes', text: 'Wheat flour, milk, malt and simple ingredients. Every recipe is registered with NAFDAC.', img: pic('whole-wheat-bread'), bg: '#fffcf5', ink: '#0a2e1e' },
+    { n: '02', title: 'Baked fresh in Durumi', text: 'Our Abuja factory bakes every day, so bread reaches shelves soft and biscuits stay crisp.', img: slides.find((s) => s.cta.href === '/products')?.image, bg: '#0a2e1e', ink: '#efe7d6' },
+    { n: '03', title: 'Checked in our own lab', text: 'Raw materials, dough and finished packs are tested in our in-house laboratory before anything ships.', img: brandImages.lab, bg: '#fffcf5', ink: '#0a2e1e' },
+    { n: '04', title: 'On shelves across Abuja', text: 'Our distributors take HSM to supermarkets, kiosks, schools and hotels every morning.', img: slides[2]?.image, bg: '#11100d', ink: '#efe7d6' },
   ]
 
   const moments = [
@@ -56,7 +56,8 @@ export default async function Home() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }} />
 
-      <div className="container-x mt-3">
+      {/* Full-bleed hero; it slides up under the floating nav (12px gap + 64px pill) */}
+      <div className="-mt-[76px]">
         <HeroSlider slides={slides} />
       </div>
 
@@ -114,22 +115,22 @@ export default async function Home() {
       {/* Signature biscuit bento */}
       {biscuit && bi && (
         <section className="container-x mt-3 grid gap-3 lg:grid-cols-[1.05fr_1fr]">
-          <Reveal variant="scale" className="tray bg-[#f4b25e] p-8 text-cocoa sm:p-12">
-            <div aria-hidden className="adire absolute inset-0 opacity-60" />
+          <Reveal variant="scale" className="tray bg-leaf-900 p-8 text-cream sm:p-12">
+            <div aria-hidden className="adire absolute inset-0 opacity-25 invert" />
             <div className="relative">
-              <p className="eyebrow !text-cocoa">Our signature biscuit</p>
-              <h2 className="mt-4 text-[clamp(40px,5vw,68px)] font-semibold leading-[0.98] !text-cocoa">
+              <p className="eyebrow !text-sun-300">Our signature biscuit</p>
+              <h2 className="mt-4 text-[clamp(40px,5vw,68px)] font-semibold leading-[0.98] !text-cream">
                 The biscuit Abuja <em className="accent">grew up</em> on
               </h2>
-              <p className="mt-5 max-w-md text-lg text-cocoa/85">{biscuit.description}</p>
+              <p className="mt-5 max-w-md text-lg text-cream/80">{biscuit.description}</p>
               <div className="mt-8 grid grid-cols-4 gap-2">
                 {biscuit.packSizes.map((s, i) => (
-                  <Reveal key={s} delay={i * 90} variant="scale" className="rounded-2xl bg-paper/80 px-2 py-4 text-center shadow-sm">
+                  <Reveal key={s} delay={i * 90} variant="scale" className="rounded-2xl bg-cream px-2 py-4 text-center text-leaf-900 shadow-sm">
                     <span className="font-display text-[clamp(22px,2.6vw,34px)] font-semibold">{s}</span>
                   </Reveal>
                 ))}
               </div>
-              <div className="mt-8 divide-y divide-cocoa/15 border-y border-cocoa/15">
+              <div className="mt-8 divide-y divide-cream/15 border-y border-cream/15">
                 {[
                   ['Ingredients', biscuit.ingredients.join(', ') + '.'],
                   ['NAFDAC registration', biscuit.nafdacNumber ?? ''],
@@ -138,18 +139,18 @@ export default async function Home() {
                   <details key={q} className="group py-4">
                     <summary className="flex cursor-pointer list-none items-center justify-between text-[17px] font-bold">
                       {q}
-                      <span className="grid size-8 place-items-center rounded-full bg-cocoa text-sm text-[#f4b25e] transition-transform duration-300 group-open:rotate-45">+</span>
+                      <span className="grid size-8 place-items-center rounded-full bg-sun-400 text-sm text-leaf-950 transition-transform duration-300 group-open:rotate-45">+</span>
                     </summary>
-                    <p className="mt-3 pr-10 text-cocoa/85">{a}</p>
+                    <p className="mt-3 pr-10 text-cream/80">{a}</p>
                   </details>
                 ))}
               </div>
-              <Link href={`/products/${biscuit.slug}`} className="btn mt-8 bg-cocoa text-[#fdf6e3] hover:-translate-y-0.5">
+              <Link href={`/products/${biscuit.slug}`} className="btn-primary mt-8">
                 See the biscuit →
               </Link>
             </div>
           </Reveal>
-          <Reveal variant="clip" className="tray relative min-h-[420px] bg-malt">
+          <Reveal variant="clip" className="tray relative min-h-[420px] bg-leaf-800">
             <Image src={pic('malted-milk-biscuits')?.src ?? bi.src} alt={biscuit.images[0].alt} fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover" data-parallax="0.04" />
             <div className="absolute bottom-5 left-5 right-5 flex items-center gap-4 rounded-2xl bg-paper/90 p-4 backdrop-blur-md sm:right-auto">
               <span className="grid size-12 place-items-center rounded-full bg-leaf-800 text-white">✓</span>
@@ -178,7 +179,7 @@ export default async function Home() {
           <ol className="space-y-6">
             {journey.map((j, i) => (
               <li key={j.n} className="stack-card" style={{ '--i': i } as CSSProperties}>
-                <article style={{ background: j.bg, color: j.ink }} className="tray grid min-h-[320px] gap-6 p-5 shadow-[0_-20px_40px_-30px_rgba(11,61,31,.5)] sm:grid-cols-[1fr_1.1fr] sm:p-6">
+                <article style={{ background: j.bg, color: j.ink }} className="tray grid min-h-[320px] gap-6 p-5 ring-1 ring-leaf-900/12 shadow-[0_-20px_40px_-30px_rgba(11,59,38,.5)] sm:grid-cols-[1fr_1.1fr] sm:p-6">
                   <div className="flex flex-col justify-between p-2 sm:p-4">
                     <span className="font-display text-7xl font-semibold opacity-30">{j.n}</span>
                     <div>
@@ -200,7 +201,7 @@ export default async function Home() {
 
       {/* Numbers */}
       <section className="container-x">
-        <div className="tray bg-leaf-900 px-6 py-16 text-white sm:px-12 sm:py-20">
+        <div className="tray bg-ink px-6 py-16 text-white sm:px-12 sm:py-20">
           <div aria-hidden className="adire absolute inset-0 opacity-40 invert" />
           <div className="relative grid gap-12 lg:grid-cols-[1fr_1.3fr] lg:items-end">
             <div>

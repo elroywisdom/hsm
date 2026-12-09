@@ -19,6 +19,7 @@ export const slide = defineType({
       ],
     }),
     { ...imageWithAlt('image', 'Background photo'), validation: (r) => r.required() },
+    { ...imageWithAlt('mobileImage', 'Phone photo (optional)'), description: 'A tall, portrait crop used on phones. Leave empty to use the background photo.' },
     order,
   ],
   preview: { select: { title: 'title', subtitle: 'eyebrow', media: 'image' } },

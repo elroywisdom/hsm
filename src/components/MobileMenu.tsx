@@ -26,7 +26,7 @@ export function MobileMenu() {
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
         aria-controls="mobile-menu"
-        className="grid size-12 place-items-center rounded-full bg-leaf-800 text-white"
+        className="grid size-12 place-items-center rounded-full bg-white/10 text-cream ring-1 ring-white/15"
       >
         <span className="sr-only">{open ? 'Close menu' : 'Open menu'}</span>
         <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">

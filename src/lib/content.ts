@@ -58,7 +58,7 @@ export async function getProducts(): Promise<Product[]> {
   const p = await sanity.fetch<RawProduct[]>(
     `*[_type == "product"] | order(order asc){
       "slug": slug.current, name, "category": category->slug.current, tagline, description,
-      packSizes, nafdacNumber, ingredients, varieties, featured, "tone": select(defined(tileColor) => {"bg": tileColor, "ink": coalesce(tileTextColor, "#0b3d1f")}), "images": images[]${IMG}
+      packSizes, nafdacNumber, ingredients, varieties, featured, "tone": select(defined(tileColor) => {"bg": tileColor, "ink": coalesce(tileTextColor, "#0a2e1e")}), "images": images[]${IMG}
     }`,
   )
   return p.length ? p.map(mapProduct) : seed.products
@@ -74,11 +74,15 @@ export async function getSlides(): Promise<Slide[]> {
   cacheLife('hours')
   cacheTag('sanity')
   if (!sanity) return seed.slides
-  const s = await sanity.fetch<(Omit<Slide, 'image'> & { image?: Parameters<typeof sanityImg>[0] })[]>(
-    `*[_type == "slide"] | order(order asc){ eyebrow, title, text, cta, "image": image${IMG} }`,
+  const s = await sanity.fetch<(Omit<Slide, 'image' | 'mobileImage'> & { image?: Parameters<typeof sanityImg>[0]; mobileImage?: Parameters<typeof sanityImg>[0] })[]>(
+    `*[_type == "slide"] | order(order asc){ eyebrow, title, text, cta, "image": image${IMG}, "mobileImage": mobileImage${IMG} }`,
   )
   if (!s.length) return seed.slides
-  return s.map((x, i) => ({ ...x, image: sanityImg(x.image, x.title) ?? seed.slides[i % seed.slides.length].image }))
+  return s.map((x, i) => ({
+    ...x,
+    image: sanityImg(x.image, x.title) ?? seed.slides[i % seed.slides.length].image,
+    mobileImage: x.mobileImage ? sanityImg(x.mobileImage, x.title) : undefined,
+  }))
 }
 
 export async function getPosts(): Promise<Post[]> {

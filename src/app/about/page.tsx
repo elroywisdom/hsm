@@ -23,7 +23,7 @@ export default async function AboutPage() {
   const bread = products.find((p) => p.slug === 'milk-and-sweet-bread')?.images[0]
   return (
     <>
-      <PageHero tone="leaf" accent={['Abuja']} eyebrow="About HSM" title={`Baking in Abuja since ${s.founded}`} text={`${s.companyName} makes biscuits, bread and confectionery for homes, shops and businesses across Nigeria.`} />
+      <PageHero tone="green" accent={['Abuja']} eyebrow="About HSM" title={`Baking in Abuja since ${s.founded}`} text={`${s.companyName} makes biscuits, bread and confectionery for homes, shops and businesses across Nigeria.`} />
 
       <section className="container-x grid items-center gap-14 py-20 sm:py-28 lg:grid-cols-2">
         <div>
@@ -50,8 +50,8 @@ export default async function AboutPage() {
           <h2 className="mt-3 text-4xl font-semibold">Our values</h2>
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {values.map(([t, d], i) => (
-              <Reveal key={t} delay={i * 100} className="rounded-[24px] p-7" style={{ background: ['#ffe27a', '#cfe8c6', '#f4b25e', '#f7b49b'][i] }}>
-                <span className="font-display text-5xl font-semibold text-leaf-900/30">0{i + 1}</span>
+              <Reveal key={t} delay={i * 100} className="rounded-[24px] bg-[#fffcf5] p-7 ring-1 ring-leaf-900/12">
+                <span className="font-display text-5xl font-semibold text-malt">0{i + 1}</span>
                 <h3 className="mt-4 text-xl font-semibold">{t}</h3>
                 <p className="mt-2 text-ink/80">{d}</p>
               </Reveal>

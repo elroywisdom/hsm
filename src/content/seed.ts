@@ -58,7 +58,7 @@ const img = (src: string, alt: string, width = 1600, height = 1200, illustrative
 export const products: Product[] = [
   {
     slug: 'malted-milk-biscuits',
-    tone: { bg: '#f4b25e', ink: '#4a2817' },
+    tone: { bg: '#0a2e1e', ink: '#efe7d6' },
     name: 'HSM Malted Milk Biscuits',
     category: 'biscuits',
     tagline: 'Baked with barley malt extract',
@@ -75,7 +75,7 @@ export const products: Product[] = [
   },
   {
     slug: 'milk-and-sweet-bread',
-    tone: { bg: '#ffe27a', ink: '#0b3d1f' },
+    tone: { bg: '#fffcf5', ink: '#0a2e1e' },
     name: 'HSM Milk & Sweet Bread',
     category: 'bread',
     tagline: 'Soft, milky and family-sized',
@@ -100,7 +100,7 @@ export const products: Product[] = [
   },
   {
     slug: 'multi-cereal-bread',
-    tone: { bg: '#cfe8c6', ink: '#0b3d1f' },
+    tone: { bg: '#0a2e1e', ink: '#efe7d6' },
     name: 'HSM Multi Cereal Bread',
     category: 'bread',
     tagline: 'Hearty grains in every slice',
@@ -114,7 +114,7 @@ export const products: Product[] = [
   },
   {
     slug: 'choco-chips-bread',
-    tone: { bg: '#5b3421', ink: '#fdf6e3' },
+    tone: { bg: '#fffcf5', ink: '#0a2e1e' },
     name: 'HSM Choco Chips Bread',
     category: 'bread',
     tagline: 'A sweet treat, sliced',
@@ -128,7 +128,7 @@ export const products: Product[] = [
   },
   {
     slug: 'whole-wheat-bread',
-    tone: { bg: '#ecc98e', ink: '#4a2817' },
+    tone: { bg: '#0a2e1e', ink: '#efe7d6' },
     name: 'HSM Whole Wheat Bread',
     category: 'bread',
     tagline: 'Wholesome, high-fibre goodness',
@@ -142,7 +142,7 @@ export const products: Product[] = [
   },
   {
     slug: 'confectionery',
-    tone: { bg: '#f7b49b', ink: '#4a2817' },
+    tone: { bg: '#fffcf5', ink: '#0a2e1e' },
     name: 'HSM Confectionery',
     category: 'confectionery',
     tagline: 'From burger buns to baguettes',
@@ -158,18 +158,20 @@ export const products: Product[] = [
 
 export const slides: Slide[] = [
   {
-    eyebrow: 'Baked in Abuja since 1992',
-    title: 'Enjoy the taste',
-    text: 'Biscuits, bread and confectionery from HSM International, made fresh every day and checked in our own laboratory.',
-    cta: { label: 'Explore our products', href: '/products' },
-    image: img('/images/hero-bakery.jpg', 'Fresh golden loaves cooling on racks in the HSM bakery', 1536, 1024, true),
-  },
-  {
     eyebrow: 'HSM Malted Milk Biscuits',
     title: 'Baked with barley malt extract',
     text: 'Crisp, golden and lightly sweet. In 55g, 110g, 165g and 220g packs for every shelf and every budget.',
     cta: { label: 'See the biscuits', href: '/products/malted-milk-biscuits' },
     image: img('/images/hero-biscuits.jpg', 'Malted milk biscuits with a splash of milk', 1536, 1024, true),
+    mobileImage: img('/images/hero-biscuits-mobile.jpg', 'Malted milk biscuits with a splash of milk', 576, 1024, true),
+  },
+  {
+    eyebrow: 'Baked in Abuja since 1992',
+    title: 'Enjoy the taste',
+    text: 'Biscuits, bread and confectionery from HSM International, made fresh every day and checked in our own laboratory.',
+    cta: { label: 'Explore our products', href: '/products' },
+    image: img('/images/hero-bakery.jpg', 'Fresh golden loaves cooling on racks in the HSM bakery', 1536, 1024, true),
+    mobileImage: img('/images/hero-bakery-mobile.jpg', 'Fresh golden loaves cooling on racks in the HSM bakery', 576, 1024, true),
   },
   {
     eyebrow: 'For distributors and wholesale buyers',
@@ -177,6 +179,7 @@ export const slides: Slide[] = [
     text: 'Join our distributor network or order in bulk for your supermarket, hotel or business. We reply within two working days.',
     cta: { label: 'Become a distributor', href: '/distributors' },
     image: img('/images/distribution.jpg', 'Crates of fresh bread ready for delivery', 1536, 1024, true),
+    mobileImage: img('/images/distribution-mobile.jpg', 'Crates of fresh bread ready for delivery', 576, 1024, true),
   },
 ]
 

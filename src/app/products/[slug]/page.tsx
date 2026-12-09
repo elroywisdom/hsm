@@ -34,7 +34,7 @@ export default async function ProductPage(props: PageProps<'/products/[slug]'>) 
   const related = products.filter((p) => p.slug !== product.slug && p.category === product.category).slice(0, 3)
   const more = related.length ? related : products.filter((p) => p.slug !== product.slug).slice(0, 3)
   const [hero, ...gallery] = product.images
-  const tone = product.tone ?? { bg: '#ffe27a', ink: '#0b3d1f' }
+  const tone = product.tone ?? { bg: '#fffcf5', ink: '#0a2e1e' }
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -121,7 +121,7 @@ export default async function ProductPage(props: PageProps<'/products/[slug]'>) 
 
           <Reveal delay={450} className="mt-7 flex flex-wrap gap-3">
             <Link href={`/distributors?type=wholesale&product=${product.slug}`} className="btn-primary">Order in bulk</Link>
-            <Link href="/distributors" className="btn-green">Become a distributor</Link>
+            <Link href="/distributors" className="btn border-[1.5px] border-current text-(--ink) hover:bg-(--ink) hover:text-(--bg)">Become a distributor</Link>
           </Reveal>
         </div>
         </div>

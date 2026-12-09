@@ -52,7 +52,7 @@ async function run() {
   }
 
   for (const [i, s] of slides.entries()) {
-    tx.createOrReplace({ _id: `slide-${i + 1}`, _type: 'slide', eyebrow: s.eyebrow, title: s.title, text: s.text, cta: s.cta, image: await upload(s.image.src, s.image.alt), order: i })
+    tx.createOrReplace({ _id: `slide-${i + 1}`, _type: 'slide', eyebrow: s.eyebrow, title: s.title, text: s.text, cta: s.cta, image: await upload(s.image.src, s.image.alt), ...(s.mobileImage ? { mobileImage: await upload(s.mobileImage.src, s.mobileImage.alt) } : {}), order: i })
   }
 
   await tx.commit()

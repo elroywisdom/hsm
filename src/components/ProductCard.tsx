@@ -5,13 +5,13 @@ import type { Product } from '@/lib/types'
 
 export function ProductCard({ product, categoryTitle, size = 'md' }: { product: Product; categoryTitle?: string; size?: 'md' | 'lg' }) {
   const img = product.images[0]
-  const tone = product.tone ?? { bg: '#fff4c2', ink: '#0b3d1f' }
+  const tone = product.tone ?? { bg: '#fffcf5', ink: '#0a2e1e' }
   return (
     <Link
       href={`/products/${product.slug}`}
       data-tilt="5"
       style={{ '--bg': tone.bg, '--ink': tone.ink } as CSSProperties}
-      className="group relative flex h-full flex-col overflow-hidden rounded-[28px] bg-(--bg) p-3 text-(--ink) transition-shadow duration-500 hover:shadow-[0_30px_60px_-30px_rgba(11,61,31,.55)]"
+      className="group relative flex h-full flex-col overflow-hidden rounded-[28px] bg-(--bg) p-3 text-(--ink) ring-1 ring-leaf-900/12 transition-shadow duration-500 hover:shadow-[0_30px_60px_-30px_rgba(11,59,38,.55)]"
     >
       <div className={`relative overflow-hidden rounded-[22px] ${size === 'lg' ? 'aspect-[5/4]' : 'aspect-[4/3]'}`}>
         {img && (

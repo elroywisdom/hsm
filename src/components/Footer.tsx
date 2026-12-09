@@ -8,7 +8,7 @@ export async function Footer() {
   const tel = (p: string) => `tel:+234${p.replace(/\D/g, '').replace(/^0/, '')}`
   return (
     <footer className="container-x pb-3 pt-3">
-      <div className="tray bg-leaf-950 text-white/80">
+      <div className="tray bg-ink text-white/80">
         <div aria-hidden className="adire absolute inset-0 opacity-25 invert" />
         <div className="relative grid gap-12 px-7 pb-10 pt-16 sm:px-12 md:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1.2fr]">
           <div className="space-y-5">

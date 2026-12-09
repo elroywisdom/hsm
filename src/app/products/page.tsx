@@ -19,7 +19,7 @@ export default async function ProductsPage() {
 
   return (
     <>
-      <PageHero tone="leaf"
+      <PageHero tone="paper"
         accent={['confectionery']}
         eyebrow="Our products"
         title="Biscuits, bread and confectionery"

@@ -3,35 +3,37 @@
 /*
   HSM design system, v2
   VOICE   warm, proud, Abuja-made; playful like a snack brand, credible like a manufacturer
-  IDEA    a bakery shelf: inset rounded "trays" on a cream counter, each product its own colour
+  IDEA    a bakery shelf: inset rounded "trays" on a flour-coloured counter
   PICTURE real bakery photography inside soft rounded frames, adire-style line motifs
-  COLOUR  HSM green + sunshine yellow lead; per-product tile colours from the packs
+  COLOUR  "Pack & Flour": bottle green + wrapper yellow (used sparingly, like a sticker)
+          on unbleached-flour paper; ink black and deep green carry the luxury feel; crust
+          brown for small accents. Photos carry the colour.
   TYPE    Fraunces (soft, chunky display with italic accents) + Plus Jakarta Sans
 */
 
 @theme {
-  --color-leaf-950: #062514;
-  --color-leaf-900: #0b3d1f;
-  --color-leaf-800: #0f5228;
-  --color-leaf-700: #136b33;
-  --color-leaf-600: #1b8040;
-  --color-leaf-500: #2e9445;
-  --color-leaf-200: #cfe8c6;
-  --color-leaf-100: #e6f3e1;
+  --color-leaf-950: #05180f;
+  --color-leaf-900: #0a2e1e;
+  --color-leaf-800: #0d3a26;
+  --color-leaf-700: #124a31;
+  --color-leaf-600: #1a5c3e;
+  --color-leaf-500: #2a6e4e;
+  --color-leaf-200: #e2d8c1;
+  --color-leaf-100: #e9e1ce;
   --color-sun-500: #f5c400;
-  --color-sun-400: #ffd52e;
-  --color-sun-300: #ffe066;
-  --color-sun-200: #ffeb99;
-  --color-sun-100: #fff4c2;
-  --color-cream: #fdf6e3;
-  --color-paper: #fffbf0;
-  --color-malt: #e6923a;
-  --color-malt-dark: #8f4c0c;
-  --color-cocoa: #4a2817;
-  --color-wheat: #ecc98e;
-  --color-coral: #f7b49b;
-  --color-berry: #c8281e;
-  --color-ink: #1b2a1f;
+  --color-sun-400: #f5c400;
+  --color-sun-300: #f8ce2a;
+  --color-sun-200: #f3dd86;
+  --color-sun-100: #f7ecc4;
+  --color-cream: #efe7d6;
+  --color-paper: #f7f2e7;
+  --color-malt: #a8471f;
+  --color-malt-dark: #8a3a18;
+  --color-cocoa: #3b2416;
+  --color-wheat: #d8c6a0;
+  --color-coral: #c9663c;
+  --color-berry: #b3361b;
+  --color-ink: #11100d;
 
   --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
@@ -67,12 +69,12 @@
   }
   h1, h2, h3 {
     @apply font-display tracking-tight text-leaf-900;
-    font-variation-settings: "SOFT" 100, "WONK" 0;
+    font-variation-settings: "SOFT" 0, "WONK" 0;
     text-wrap: balance;
   }
   em.accent {
     @apply font-display italic font-normal;
-    font-variation-settings: "SOFT" 100, "WONK" 1;
+    font-variation-settings: "SOFT" 0, "WONK" 0;
   }
   ::selection {
     @apply bg-sun-400 text-leaf-900;
@@ -90,7 +92,7 @@
   @apply relative overflow-hidden rounded-[28px] sm:rounded-[36px];
 }
 @utility eyebrow {
-  @apply inline-flex items-center gap-2 text-[13px] font-bold text-leaf-700;
+  @apply inline-flex items-center gap-2 text-[11.5px] font-bold uppercase tracking-[0.16em] text-leaf-700;
 }
 @utility btn {
   @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-[15px] font-bold transition duration-300 ease-(--ease-out-expo) active:scale-[.97];
@@ -99,7 +101,7 @@
   @apply btn bg-sun-400 text-leaf-950 shadow-[inset_0_-3px_0_rgba(0,0,0,.12)] hover:-translate-y-0.5 hover:bg-sun-300 hover:shadow-[0_10px_24px_-10px_rgba(245,196,0,.9),inset_0_-3px_0_rgba(0,0,0,.12)];
 }
 @utility btn-green {
-  @apply btn bg-leaf-800 text-white hover:-translate-y-0.5 hover:bg-leaf-700 hover:shadow-[0_10px_24px_-12px_rgba(15,82,40,.9)];
+  @apply btn bg-leaf-800 text-white hover:-translate-y-0.5 hover:bg-leaf-700 hover:shadow-[0_10px_24px_-12px_rgba(10,46,30,.9)];
 }
 @utility btn-ghost {
   @apply btn border-[1.5px] border-current hover:bg-white/10;

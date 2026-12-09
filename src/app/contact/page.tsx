@@ -21,7 +21,7 @@ export default async function ContactPage() {
 
   return (
     <>
-      <PageHero tone="sun" accent={['hear']} eyebrow="Contact us" title="We would love to hear from you" text="Questions about our products, a delivery or a partnership? Call, email or send us a message." />
+      <PageHero tone="paper" accent={['hear']} eyebrow="Contact us" title="We would love to hear from you" text="Questions about our products, a delivery or a partnership? Call, email or send us a message." />
       <section className="container-x grid gap-12 py-16 lg:grid-cols-[1fr_1.1fr]">
         <div className="space-y-6">
           {[s.office, s.factory].map((loc) => (

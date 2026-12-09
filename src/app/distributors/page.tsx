@@ -31,7 +31,7 @@ export default async function DistributorsPage() {
   return (
     <>
       <PageHero
-        tone="malt"
+        tone="green"
         accent={['HSM']}
         eyebrow="Distributors & wholesale"
         title="Grow with HSM International"

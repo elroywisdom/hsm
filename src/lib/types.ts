@@ -35,6 +35,8 @@ export type Slide = {
   text: string
   cta: { label: string; href: string }
   image: Img
+  /** Optional portrait crop shown on phones (art direction). */
+  mobileImage?: Img
 }
 
 export type Post = {
