@@ -25,7 +25,7 @@ export default async function ProductsPage() {
         title="Biscuits, bread and confectionery"
         text="Browse the full HSM range with trade pack sizes, ingredients and NAFDAC registration numbers."
       />
-      <section className="container-x mt-3">
+      <section className="container-x mt-6 lg:mt-12">
         <div className="tray bg-paper px-4 py-10 sm:px-10 sm:py-14">
         <h2 className="sr-only">All HSM products</h2>
         <Suspense

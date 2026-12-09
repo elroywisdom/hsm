@@ -4,7 +4,7 @@ import type { CSSProperties } from 'react'
 import { HeroSlider } from '@/components/HeroSlider'
 import { ProductCard } from '@/components/ProductCard'
 import { CtaBand } from '@/components/CtaBand'
-import { Counter, Reveal, ScrollWords, SplitText, Ticker, WheatMark } from '@/components/motion'
+import { Counter, Reveal, ScrollWords, SplitText, WheatMark } from '@/components/motion'
 import { brandImages, getCategories, getProducts, getSettings, getSlides } from '@/lib/content'
 import { siteUrl } from '@/lib/site'
 
@@ -61,13 +61,8 @@ export default async function Home() {
         <HeroSlider slides={slides} />
       </div>
 
-      {/* Product-name ticker */}
-      <div className="py-8 text-leaf-800 sm:py-10">
-        <Ticker className="font-display text-[clamp(28px,4vw,52px)] font-semibold" items={products.map((p) => p.name.replace('HSM ', ''))} />
-      </div>
-
       {/* Statement */}
-      <section className="container-x pb-20 pt-6 sm:pb-28">
+      <section className="container-x pb-20 pt-24 sm:pb-28 sm:pt-32">
         <div className="grid gap-10 lg:grid-cols-[220px_1fr]">
           <Reveal>
             <p className="eyebrow">
@@ -114,7 +109,7 @@ export default async function Home() {
 
       {/* Signature biscuit bento */}
       {biscuit && bi && (
-        <section className="container-x mt-3 grid gap-3 lg:grid-cols-[1.05fr_1fr]">
+        <section className="container-x mt-6 grid gap-3 lg:mt-12 lg:grid-cols-[1.05fr_1fr] lg:gap-5">
           <Reveal variant="scale" className="tray bg-leaf-900 p-8 text-cream sm:p-12">
             <div aria-hidden className="adire absolute inset-0 opacity-25 invert" />
             <div className="relative">
@@ -247,7 +242,7 @@ export default async function Home() {
       </section>
 
       {/* Lab */}
-      <section className="container-x mt-3 grid gap-3 lg:grid-cols-[1.2fr_1fr]">
+      <section className="container-x mt-6 grid gap-3 lg:mt-12 lg:grid-cols-[1.2fr_1fr] lg:gap-5">
         <Reveal variant="clip" className="tray min-h-[440px]">
           <Image src={brandImages.lab.src} alt={brandImages.lab.alt} fill sizes="(min-width:1024px) 55vw, 100vw" className="object-cover" data-parallax="0.04" />
         </Reveal>

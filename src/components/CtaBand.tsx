@@ -5,7 +5,7 @@ import { Reveal, SplitText } from './motion'
 
 export function CtaBand({ image }: { image?: Img }) {
   return (
-    <section className="container-x py-3">
+    <section className="container-x pb-3 pt-6 lg:pb-5 lg:pt-12">
       <div className="tray grid bg-leaf-900 text-cream lg:grid-cols-[1.25fr_1fr]">
         <div aria-hidden className="adire absolute inset-0 opacity-25 invert" />
         <div className="relative px-7 py-14 sm:px-14 sm:py-20">
