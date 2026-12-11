@@ -24,8 +24,27 @@ export const settings: Settings = {
     phones: ['0708 448 4139', '0708 861 0294'],
     email: 'hsm.international@yahoo.com',
   },
+  // Purpose / Mission & Vision, from the signed brief.
+  purpose: 'HSM International Limited is a biscuits, bread and confectionery company.',
   mission:
-    'HSM International Limited is a biscuits, bread and confectionery company. We strive to be the best in our field of manufacture and are committed to being the best in what we do. To ensure quality, we run a state-of-the-art laboratory that checks every batch against our standards.',
+    'We are committed to being the best in what we do. To ensure quality, we run a state-of-the-art laboratory that checks every batch against our standards.',
+  vision: 'To be the best in our field of manufacture.',
+  directors: ['Hadiza Ali Wukari', 'Juliana Iwuala'],
+  shareholders: ['Aisha Nana Ali Wukari'],
+  managers: [
+    {
+      role: 'Production Manager',
+      name: 'Waleed Badereddine Mohammed Amin',
+      phone: '0901 999 1181',
+      email: 'badereddinewaleed@gmail.com',
+    },
+    {
+      role: 'Administration Manager',
+      name: 'Kabiru Mohammed Abuja',
+      phone: '0803 597 5479',
+      email: 'mkabuja@gmail.com',
+    },
+  ],
   social: [],
 }
 

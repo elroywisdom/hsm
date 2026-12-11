@@ -22,7 +22,12 @@ async function upload(src: string, alt: string) {
 
 async function run() {
   const tx = client.transaction()
-  tx.createOrReplace({ _id: 'siteSettings', _type: 'siteSettings', ...settings })
+  tx.createOrReplace({
+    _id: 'siteSettings',
+    _type: 'siteSettings',
+    ...settings,
+    managers: settings.managers.map((m, i) => ({ _key: `manager-${i}`, ...m })),
+  })
 
   categories.forEach((c, i) =>
     tx.createOrReplace({ _id: `category-${c.slug}`, _type: 'category', title: c.title, slug: { _type: 'slug', current: c.slug }, description: c.description, order: i }),

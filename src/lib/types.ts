@@ -55,6 +55,11 @@ export type Settings = {
   rcNumber: string
   office: { label: string; address: string; phones: string[]; email: string }
   factory: { label: string; address: string; phones: string[]; email: string }
+  purpose: string
   mission: string
+  vision: string
+  directors: string[]
+  shareholders: string[]
+  managers: { role: string; name: string; phone: string; email: string }[]
   social: { label: string; href: string }[]
 }

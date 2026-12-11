@@ -36,6 +36,23 @@ export default async function ContactPage() {
               </div>
             </div>
           ))}
+          {s.managers.length > 0 && (
+            <div className="rounded-[28px] bg-paper p-7 ring-1 ring-leaf-900/8">
+              <p className="eyebrow">Key contacts</p>
+              <ul className="mt-3 divide-y divide-leaf-900/10">
+                {s.managers.map((m) => (
+                  <li key={m.name} className="py-4 first:pt-1 last:pb-0">
+                    <p className="text-sm font-semibold uppercase tracking-wide text-ink/60">{m.role}</p>
+                    <p className="text-lg font-semibold leading-snug text-leaf-900">{m.name}</p>
+                    <div className="mt-2 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+                      {m.phone && <a href={tel(m.phone)} className="font-bold text-leaf-700 hover:underline">☎ {m.phone}</a>}
+                      {m.email && <a href={`mailto:${m.email}`} className="font-bold text-leaf-700 hover:underline">✉ {m.email}</a>}
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
           <div className="overflow-hidden rounded-[28px] ring-1 ring-leaf-900/10">
             <iframe
               title="Map showing HSM International head office, Jabi Airport Road, Abuja"
